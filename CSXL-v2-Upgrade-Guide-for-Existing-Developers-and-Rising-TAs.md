@@ -29,19 +29,6 @@ The goal of this document and accompanying resources is to walk through all of t
 
 ***
 
-
-# Chapter II: Adoption of Material 3 <a name="ch2"></a>
-
-## Introduction to Material 3
-
-## The Material 3 Theme
-
-## Implementation of Global Styling through SCSS Files
-
-## Material 3 Conventions
-
-### The `Pane` Widget
-
 # Chapter III: New Site-Wide Conventions <a name="ch3"></a>
 
 ## Pagination
