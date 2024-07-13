@@ -1,6 +1,6 @@
 This chapter will discuss the changes made to the Angular we use in the CSXL site since our upgrade to its latest version.
 
-# Introduction to Reactive Objects using Angular Signals
+# Introduction to Reactive Objects using Angular Signals <a name="ch1"></a>
 
 One of the most significant changes in the Angular upgrade transforms how we deal with ***"reactive objects"*** in our Angular components and service. Reactive objects allow us to create objects in our *component TS* code such that, when its value changes, the screen automatically updates to reflect its new value.
 
@@ -345,7 +345,7 @@ This is also extremely useful paired with pagination, which will be discussed La
 
 With the introduction of Angular Signals, ***`RxObject` has been deprecated***! Signals are now the preferred way to work with reactive objects in our code. In the refactor, `RxObject` has been largely removed and replaced with signals where applicable. For good examples of the usage of signals, computed signals, and effects, I recommend checking out the newly refactored **Events** and **Organizations** features.
 
-# HTML Syntax Changes
+# HTML Syntax Changes <a name="ch2"></a>
 
 The latest Angular versions have also made a large change to how HTML operations are performed. Currently, Angular uses built-in *directives* such as `*ngIf` and `*ngFor` in HTML elements to render HTML based on the values from the component TypeScript file.
 
