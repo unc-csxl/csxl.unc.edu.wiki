@@ -239,12 +239,17 @@ export class OrganizationService {
 
 The `organizationsSignal` signal is writable and is scoped only to the service. The public `organizations` signal is read only.
 
-### Computed Signals
+## Computed Signals
 
 Angular provides a very nice way for us to create signals that return a result based on the value of another signal, enabling us to create a signal whose result is a mutation of another signal. In the past with observables, we would need to model this behavior using pipes or filters, which often became tedious or confusing since observable values are accessible only from closures within subscriptions. These computed signals can be created with the `computed(() => {})` wrapper.
 
 For example, if we wanted to access a list of organizations that we are only the admin of, we can create a computed signal:
 
+<table>
+ <tr><th width="520">`OrganizationAdminComponent` - TS</th><th width="520">`OrganizationAdminComponent` - HTML</th></tr>
+<tr>
+<td>
+ 
 ```ts
 @Component(...)
 class OrganizationAdminComponent {
