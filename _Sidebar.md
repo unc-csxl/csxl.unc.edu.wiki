@@ -1,2 +1,2 @@
 * Home
-* v2 Upgrade Guide for Existing Developers
+* CSXL v2 Upgrade Guide for Existing Developers and Rising TAs
