@@ -3,7 +3,7 @@
 > 
 > This page is still a work in progress! This is also a test of the CSXL Wiki system. 
 
-# CSXL Application v2 Guide for Existing Developers
+# CSXL v2 Upgrade Guide for Existing Developers and Rising TAs
 
 > Written by Ajay Gandecha for the CSXL Web Application and for COMP 423: Foundations of Software Engineering.<br>
 > *Last Updated: 7/13/2024*
