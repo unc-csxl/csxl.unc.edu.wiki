@@ -2,11 +2,10 @@
 > **WORK IN PROGRESS!**
 > 
 > This page is still a work in progress! This is also a test of the CSXL Wiki system. 
-
-# CSXL v2 Upgrade Guide for Existing Developers and Rising TAs
-
+> 
 > Written by Ajay Gandecha for the CSXL Web Application and for COMP 423: Foundations of Software Engineering.<br>
 > *Last Updated: 7/13/2024*
+
 
 👋 Hey, Ajay here - I hope you had a terrific summer! A lot has changed in XL site since LDOC (full changelog 👀: [`v1.7.0...v1.10.5`](https://github.com/unc-csxl/csxl.unc.edu/compare/v1.7.0...v1.10.5)). In the time since May, the CSXL repo has gone through many changes:
 * Upgrade to the latest Angular version with many new features and conventions
