@@ -346,3 +346,7 @@ This is also extremely useful paired with pagination, which will be discussed La
 With the introduction of Angular Signals, ***`RxObject` has been deprecated***! Signals are now the preferred way to work with reactive objects in our code. In the refactor, `RxObject` has been largely removed and replaced with signals where applicable. For good examples of the usage of signals, computed signals, and effects, I recommend checking out the newly refactored **Events** and **Organizations** features.
 
 # HTML Syntax Changes
+
+The latest Angular versions have also made a large change to how HTML operations are performed. Currently, Angular uses built-in *directives* such as `*ngIf` and `*ngFor` in HTML elements to render HTML based on the values from the component TypeScript file.
+
+Under the hood, Angular has improved and refined its hydration system, which is the way it handles rendering HTML based on the state of values in TypeScript. P
