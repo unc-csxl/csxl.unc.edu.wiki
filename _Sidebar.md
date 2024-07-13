@@ -1,2 +1,2 @@
 * Home
-* v2 Guide for Existing Developers
+* v2 Upgrade Guide for Existing Developers
