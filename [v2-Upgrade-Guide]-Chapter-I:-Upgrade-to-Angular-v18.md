@@ -207,6 +207,8 @@ class OrganizationAdminComponent {
 </tr>
 </table>
 
+## Signals in Services
+
 **Signals can also be placed in services** where having a consistent, single source of truth about the state of data across components is preferred. In the real refactor for the Organizations feature, the signal that stores the list of organizations is placed inside of the service. There are a few benefits of this:
 
 * Service CRUD methods can mutate the signal's value on its own, preventing messy component code.
@@ -237,5 +239,105 @@ export class OrganizationService {
 
 The `organizationsSignal` signal is writable and is scoped only to the service. The public `organizations` signal is read only.
 
-# HTML Syntax Changes
+### Computed Signals
 
+Angular provides a very nice way for us to create signals that return a result based on the value of another signal, enabling us to create a signal whose result is a mutation of another signal. In the past with observables, we would need to model this behavior using pipes or filters, which often became tedious or confusing since observable values are accessible only from closures within subscriptions. These computed signals can be created with the `computed(() => {})` wrapper.
+
+For example, if we wanted to access a list of organizations that we are only the admin of, we can create a computed signal:
+
+```ts
+@Component(...)
+class OrganizationAdminComponent {
+
+  // Store the list of organizations
+  organizations: WritableSignal<Organization[]> = signal([]);
+  
+  // Find admin organizations
+  adminOrganizations = computed(() => {
+    return this.organizations().filter((organization) => {
+      return this.organizationService.isAdmin(organization);
+    });
+  });
+
+  // ... (many items omitted)
+}
+```
+
+</td>
+ <td>
+  
+```html
+<div>
+  <organization-card
+    *ngFor="let organization
+      of adminOrganizations()"
+    [organization]="organization"
+  />
+</div>
+```
+
+</td>
+</tr>
+</table>
+
+This is amazing as it reduces boilerplate code with creating a separate pipe, and it is more readable overall.
+
+You may be wondering about the efficiency of computed signals, especially considering this rather expensive filtering operation. However, computed signals are both ***lazily evaluated*** and ***memoized***, meaning that computed signals are not calculated until the first time their value is read. Then, that value is cached. Every time the computed signal is accessed again, the cached value is returned without recalculating. If the original signal (in this case `organizations()`) that the computed signal relies on is changed, then Angular knows the computed signal's cached value is no longer valid and will re-calculate its value the next time it is called.
+
+## Angular Effects
+
+Sometimes, we also want actions to occur whenever the value of a signal changes. Imagine that we had a filter button to filter organizations, and we wanted the list of organizations to change based on the filter we apply. We can store the current search bar query as a signal:
+
+<table>
+ <tr><th width="520">Reactive Searching</th></tr>
+<tr>
+<td>
+ 
+```ts
+organizations: WritableSignal<Organization[]> = signal([]);
+filter: WritableSignal<string> = signal("");
+
+// ...
+
+updateOrganizations(filter: string) {
+  this.http.get<Organization[]>('/api/organizations/' + filter)
+    .subscribe((organizations) => {
+      this.organizations.set(organizations);
+    });
+}
+```
+
+</td>
+</tr>
+</table>
+
+What if we want to call `updateOrganizations()` every time our filter button changed? We can create an **effect**. Effects are called every time the value of a signal called within them changes. For example:
+
+<table>
+ <tr><th width="520">Reactive Searching</th></tr>
+<tr>
+<td>
+ 
+```ts
+organizations: WritableSignal<Organization[]> = signal([]);
+filter: WritableSignal<string> = signal("");
+
+// Effect:
+filterEffect = effect(() => {
+  updateOrganizations(filter());
+})
+```
+
+</td>
+</tr>
+</table>
+
+In the effect above, we call `filter()`, which is a signal from above. This creates the connection between the effect's action and the signal. So, whenever the signal's value changes, the effect's body is called.
+
+This is also extremely useful paired with pagination, which will be discussed Later.
+
+## Conclusion
+
+With the introduction of Angular Signals, ***`RxObject` has been deprecated***! Signals are now the preferred way to work with reactive objects in our code. In the refactor, `RxObject` has been largely removed and replaced with signals where applicable. For good examples of the usage of signals, computed signals, and effects, I recommend checking out the newly refactored **Events** and **Organizations** features.
+
+# HTML Syntax Changes
