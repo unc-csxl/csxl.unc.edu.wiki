@@ -1,6 +1,7 @@
 * Home
 
-### CSXL v2 Upgrade Guide for Existing Developers and Rising TAs
+**CSXL v2 Upgrade Guide for Existing Developers and Rising TAs**
+
 * [Introduction](https://github.com/unc-csxl/csxl.unc.edu/wiki/CSXL-v2-Upgrade-Guide-for-Existing-Developers-and-Rising-TAs)
 * [Chapter I: Upgrade to Angular v18](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
   * [Angular Signals](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
