@@ -7,5 +7,5 @@
   * [Angular Signals](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
   * [HTML Changes](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
 * [Chapter II: Adoption of Material 3](https://github.com/unc-csxl/csxl.unc.edu/wiki/_Sidebar/_edit#ch2)
-* [Chapter III: New Features](https://github.com/unc-csxl/csxl.unc.edu/wiki/_Sidebar/_edit#ch3)
+* [Chapter III: New Site-Wide Conventions](https://github.com/unc-csxl/csxl.unc.edu/wiki/_Sidebar/_edit#ch3)
 * [Chapter IV: New Features](https://github.com/unc-csxl/csxl.unc.edu/wiki/_Sidebar/_edit#ch4)
