@@ -29,6 +29,8 @@ The goal of this document and accompanying resources is to walk through all of t
 
 ***
 
+Notes:
+```
 # Chapter III: New Site-Wide Conventions <a name="ch3"></a>
 
 ## Pagination
@@ -50,3 +52,4 @@ The goal of this document and accompanying resources is to walk through all of t
 ## My Courses Feature
 
 ## Hiring Feature
+```
