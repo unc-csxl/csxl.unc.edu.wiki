@@ -20,7 +20,7 @@ The goal of this document and accompanying resources is to walk through all of t
 ✨ If you have any questions throughout, please reach out to me on the CSXL Slack! ✨
 
 ## Table of Contents
-1. [Chapter I: Upgrade to Angular v18](#ch1)
+1. [Chapter I: Upgrade to Angular v18](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
 2. [Chapter II: Adoption of Material 3](#ch2)
 3. [Chapter III: New Features](#ch3)
 4. [Chapter IV: New Features](#ch4)
