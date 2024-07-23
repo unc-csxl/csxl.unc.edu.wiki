@@ -33,19 +33,7 @@ Notes:
 ```
 # Chapter III: New Site-Wide Conventions <a name="ch3"></a>
 
-## Pagination
 
-### New Pagination Conventions
-
-### Frontend Pagination Abstraction
-
-## Separation of Entities and Models
-
-## SQLAlchemy Conventions
-
-### Using `JoinedLoad` for Querying with Joins
-
-### Indexing for Faster Queries
 
 # Chapter IV: New Features <a name="ch4"></a>
 
