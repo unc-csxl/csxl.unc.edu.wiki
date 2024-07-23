@@ -232,4 +232,4 @@ More custom widgets will be made and will be written about in a future section!
 
 The Material 3 framework is extremely expansive, and to be honest, upgrading our site to use M3 has probably been my favorite part of the summer upgrade! There will be a brand-new style guide written (COMING SOON), which will be linked to! The style guide will discuss specific color, font, and component conventions for our site in more detail.
 
-To learn more, please check out the entirety of the [official M3 docs](https://m3.material.io), which contain a *lot* of good information!
+I hope this was helpful in understanding how Material 3 works and how global styling has been set up for the site! To learn more, please check out the entirety of the [official M3 docs](https://m3.material.io), which contain a *lot* of good information!
