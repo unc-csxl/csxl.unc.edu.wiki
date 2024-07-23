@@ -117,17 +117,96 @@ The themes have been generated - stored in `$light-theme` and `$dark-theme` resp
 
 ## Implementation of Global Styling through SCSS (`styles.scss`)
 
+The application of these themes, as well as *any custom styling using material theme variables*, is done globally via the `styles/styles.scss` file [here](https://github.com/unc-csxl/csxl.unc.edu/blob/main/frontend/src/styles/styles.scss).
 
+Applying the base theme is relatively simple. We imported the theme into this `styles.scss` file as `csxl-theme`, so the theme can be applied to all components [like so](https://github.com/unc-csxl/csxl.unc.edu/blob/21a0db56ba247ef930555383ef524beffd6c996a/frontend/src/styles/styles.scss#L415-L427):
 
+```scss
+/** Apply themes and custom styling to the site. */
 
+html {
+
+    @include mat.all-component-themes(csxl-theme.$dark-theme); /* HERE!*/
+    @include apply-styles(csxl-theme.$dark-theme);
+    @include apply-overrided-dark-mode-styles(csxl-theme.$dark-theme); /* HERE!*/
+
+    @media (prefers-color-scheme: light) {
+        @include mat.all-component-colors(csxl-theme.$light-theme); /* HERE!*/
+        @include apply-styles(csxl-theme.$light-theme);
+    }
+}
 ```
 
+Notice the lines marked with the comment `/* HERE!*/`. These lines use built-in material functions to apply the theme to the entire file, which we apply in the `html` selector. The `@include` keyword indicates that we want to *include* the CSS output of these functions in our overall CSS file. Using typical CSS, we apply dark mode first. Then, when the color scheme is switched to light mode, we can apply the light mode styles instead.
+
+Notice the one function not called from the `mat` package - `apply-styles()`.
+
+When using Material 3, there are many times we might want to do the following:
+* **Use material-specific values to style elements, including color roles and font type scales:** We cannot do this normally from our CSS, since all of the styling files that Angular reads per component are `.css`, not `.scss` files. By not using `.scss`, we lose the ability to call functions or reference our theme variable, rendering us unable to access the colors that we chose.
+* **Define global styles for Material:** We may want to create certain CSS classes that help to "bridge the gaps" of Angular Material. For example, Google's M3 defines buttons that use the *primary*, *secondary*, and *tertiary* background colors, but this is unable to be done currently through vanilla Angular Material. We want to create a *global* style class called `.tertiary-button` that properly styles all buttons we want to be tertiary.
+
+Both of these features require the use of our `.scss` files, since they all depend on styling from Material 3. The workaround currently is through **creating the `apply-styles()` *mixin*** (you will see SCSS call such functions mixins).
+
+Take a look at [the following](https://github.com/unc-csxl/csxl.unc.edu/blob/21a0db56ba247ef930555383ef524beffd6c996a/frontend/src/styles/styles.scss#L389C1-L404C2):
+
+```scss
+/// Defines a mixin that applies all of the custom style mixins declared above.
+/// This mixin is defined so that these @include lines are not duplicated between
+/// light and dark mode.
+@mixin apply-styles($theme) {
+    @include mat-button-styles($theme);
+    @include mat-card-styles($theme);
+    @include mat-navigation-styles($theme);
+    @include mat-list-styles($theme);
+    @include mat-header-styles($theme);
+    @include mat-icon-styles($theme);
+    @include mat-switch-styles($theme);
+    @include mat-text-field-styles($theme);
+    @include font-styles($theme);
+    @include widget-styles($theme);
+    @include global-styles($theme);
+}
+```
+
+The `apply-styles()` mixin / function takes in a theme as a parameter, and inside of it, calls a bunch of other mixins (defined above in the file). These mixins apply specific global styles and define certain classes that allow us to use the features (colors and typography) of Material 3. Taking a theme as a parameter also helps us not duplicate this code between the light and dark mode declarations.
+
+Take a look at an excerpt of the `global-styles` mixin [here](https://github.com/unc-csxl/csxl.unc.edu/blob/21a0db56ba247ef930555383ef524beffd6c996a/frontend/src/styles/styles.scss#L14-L38):
+
+```scss
+/** Custom Material Component Styling Mixins */
+// Note: These are sorted in alphabetical oder.
 
 
+/// Defines a mixin that applies global styles using the M3 theme
+/// to better conform to Material 3 standards.
+/// 
+/// @param {theme} $theme: Angular Material theme to apply styles with.
+@mixin global-styles($theme) {
+    p {
+        font: mat.get-theme-typography($theme, body-medium, font);
+    }
 
-## Creation of the Theme
 
-## Implementation of Global Styling through SCSS Files
+    .primary-background {
+        background: mat.get-theme-color($theme, primary) !important;
+        color: mat.get-theme-color($theme, on-primary) !important;
+    }
+
+
+    .primary-background-color {
+        background-color: mat.get-theme-color($theme, primary) !important;
+        color: mat.get-theme-color($theme, on-primary) !important;
+    }
+    ...
+}
+```
+
+This code does both things here. In the `p` CSS selector, a global style is applied, setting all paragraph text to use the `body-medium` type scale, as recommended by Material 3 guidelines. Below, `.primary-background-color` creates a global style that sets the background color of any element with this class to be the `primary` color from the Material palette, with the text color set to `on-primary`. The `!important` flag is commonly used to overwrite settings Material already sets, if needed. These styles can then be used from anywhere in the codebase.
+
+Notice that `mat.get-theme-typography()` and `mat.get-theme-color()` are the two functions used to retrieve the type scales and colors, respectively, from the theme. If you wish to define your own global styles, you will need to use these calls.
+
+To keep things organized, I created mixins by component type to separate applied styles. All of these mixins are also fully documented with a description and descriptions on the inputs / parameters (must usually just the material 3 theme).
+
 
 # Material 3 Conventions and Design Choices
 
