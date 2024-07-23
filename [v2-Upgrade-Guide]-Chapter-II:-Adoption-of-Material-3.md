@@ -72,7 +72,11 @@ Material themes also include a typography system, which bundles together fonts. 
 
 ### Type Scales
 
-You might be wondering about font sizes and weights, and M3 has us covered for this too. M3 includes what are known as *type scales*, which are essentially "font roles" that contain varying font parameters (including size and weight). 
+You might be wondering about font sizes and weights, and M3 has us covered for this too. M3 includes what are known as *type scales*, which are essentially "font roles" that contain varying font parameters (including size and weight). Learn more about the different type scales [here](https://m3.material.io/styles/typography/type-scale-tokens#425022ff-21dd-4fbe-9eca-9690d0fc8b16).
+
+Each type scale, just like its color role counterpart, have their own intended purposes and use cases. M3 provides guidelines for how these type scales should be used. Sometimes, M3 automatically sets the most appropriate type scales for their own components (such as in `<mat-card-title>`, however other times, further customization is needed.
+
+I recommend checking out the [official type scale usage guide](https://m3.material.io/styles/typography/applying-type) on M3's website, as the website provides many great examples and an in-depth explanation for each category of type scale.
 
 # Adopting Material 3 Theme
 
