@@ -1,19 +1,46 @@
-Coming soon . . .
-
-# Full-Stack (Site-Wide)
+This document discusses some of the new site-wide conventions that the codebase follows, both in the backend and frontend stack, since the summer upgrade.
 
 ## Overview Models and the Separation of Entities and Models
 
+One of the largest changes in data modeling since the summer upgrade is the change in approach to creating Pydantic models. In the past, given some database table (which we can assume is named `table` here and is defined by `TableEntity`), we typically created two models - `Table` and `TableDetails`. the `Table` model would contain all of the non-relationship fields, and `TableDetails` would contain all of the fields, including relationships. The `TableDetails` model would contain the regular non-detail models for objects that it would be related to.
+
+This produces a few problems. First, most fatally, are data leaks. We saw this on display with the launch of the initial TA Applications feature at the end of the Spring semester. This feature added a many-to-many relationship between applications and sections. Application data is sensitive, as it includes students' GPAs and more. The API endpoints for applications were protected, however since we used detail models, the `SectionDetails` model included a field for `ta-applications`. This produced two problems - first, the Section APIs would expose every single application for every user. This was not abused in production and caught early-on, but this could have caused many problems. Second, this extra data dramatically increases the *size* of data transferred along HTTP, thus slowing down HTTP requests and causing the site to load pages and information slowly. In fact, we caught the `ta-applications` security issue because the sections page had become significantly slower. Once we checked the network tab, we saw all of the users' applications per every section sitting in the response body.
+
+As the site continues to grow and more relationships between tables get established, the existing model was no longer feasible. In addition, the *point* of the abstraction between entities and Pydantic models is so that our entities *model the database*, and that Pydantic models model the *type of data that the frontend expects*. In the spirit of this, many of the new features have been designed with specialty models that send to the frontend *all of the data that the page needs - but only that information.* There is no reason to expose unnecessary information, and this also helps with frontend design, as there are less nested objects. We have begun a convention that calls these types of models **Overview Models** (rather than *detail* models).
+
+Here is an example of one such model from the new News Articles / Welcome Page feature:
+
+```py
+class ArticleOverview(BaseModel):
+    """Data for an article."""
+    id: int
+    slug: str
+    state: ArticleState
+    title: str
+    image_url: str
+    synopsis: str
+    body: str
+    published: datetime
+    last_modified: datetime | None
+    is_announcement: bool
+    organization_id: int | None
+    organization_slug: str | None
+    organization_logo: str | None
+    organization_name: str | None
+    authors: list[PublicUser]
+```
+
+There are a few things to note here. Notice that if we were to use a `ArticleDetails` model, we would likely have an `Organization` object (complete with all fields, including HeelLife and Instagram links, short and long description, etc) as a field of `ArticleDetails`. Instead, the `ArticleOverview` model only includes the organization slug, logo, and name - all that is required for the article view (for routing and displaying the image and name of the attached organization). In addition, rather than having a list of `User` models with all user data including ID, PID, onyen, etc, this model just has a list of `PublicUser` for authors, which is an abbreviated model for `User`.
+
+The GET APIs for articles simply use `ArticleOverview` instead of other models such as `Article` or `ArticleDetails` - in fact, there is no `ArticleDetails` model in the codebase at all. On the frontend, we now have all of the data we need, but nothing extraneous, for designing the article page.
+
+This overview model convention was also debuted in the My Courses feature, which combined and merged a lot of data from the former Academics feature. I recommend checking out these models for a more in-depth example of the usage and interactions between Overview models!
 
 ## Pagination
 
-
-# Backend-Specific
-
 ## New SQLAlchemy Conventions
 
-### Using `JoinedLoad` for Querying with Joins
+## Using `JoinedLoad` for Querying with Joins
 
-### Indexing for Faster Queries
+## Indexing for Faster Queries
 
-# Frontend-Specific
