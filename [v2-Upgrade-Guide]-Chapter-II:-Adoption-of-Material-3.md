@@ -2,8 +2,6 @@
 
 # Introduction to Material 3
 
-> By: Ajay Gandecha
-
 One of the largest visible changes to the CSXL website is its design. Previously, we have used the Material 2 design framework. Material is Google's official design system. Google uses Material throughout the Android OS and all of Google's services and products, creating a cohesive design across all platforms. Google has done a significant amount of UX (user experience) research to design the styling, colors, and typography of Material for the best user experience.
 
 In 2021, Google launched Material 3, which is Google's latest iteration of Material. Material 3 is the current design language used in Android 14, Android's latest release version. Until now, Angular Material has used the Material 2 design language. In Angular's latest update, Angular Material has finally adopted Google's Material 3!
@@ -212,4 +210,26 @@ To keep things organized, I created mixins by component type to separate applied
 
 ## Custom Widgets (`<mat-pane>` and `<search-bar>`)
 
+There are some Material components specified in M3 that Angular Material has not implemented yet. Namely, this is the pane (which is used for backgrounds) and the search bar. I went ahead and created custom components for these, called `<mat-pane>` and `<search-bar>` respectively. Panes are wrappers that contain the same contents that cards would use. Therefore, an ideal setup for a pane would be:
 
+```html
+<mat-pane>
+  <mat-card-header>
+    <mat-card-title>Meaningful Title</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    ...
+  </mat-card-content>
+  <mat-card-actions>
+     <button mat-flat-button>Some Action</button>
+  </mat-card-actions>
+</mat-pane>
+```
+
+More custom widgets will be made and will be written about in a future section!
+
+# Conclusion
+
+The Material 3 framework is extremely expansive, and to be honest, upgrading our site to use M3 has probably been my favorite part of the summer upgrade! There will be a brand-new style guide written (COMING SOON), which will be linked to! The style guide will discuss specific color, font, and component conventions for our site in more detail.
+
+To learn more, please check out the entirety of the [official M3 docs](https://m3.material.io), which contain a *lot* of good information!
