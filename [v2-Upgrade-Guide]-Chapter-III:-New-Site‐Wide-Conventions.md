@@ -36,6 +36,8 @@ The GET APIs for articles simply use `ArticleOverview` instead of other models s
 
 This overview model convention was also debuted in the My Courses feature, which combined and merged a lot of data from the former Academics feature. I recommend checking out these models for a more in-depth example of the usage and interactions between Overview models!
 
+In general, as well as in future iterations of COMP 423, the separation between the data schema of Entities compared to Pydantic models will be stressed. They both serve different purposes, and it is important to be aware of these design choices, especially as the CSXL application continues to scale in size.
+
 ## Pagination
 
 ## New SQLAlchemy Conventions
