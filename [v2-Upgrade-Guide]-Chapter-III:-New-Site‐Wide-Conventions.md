@@ -40,6 +40,13 @@ In general, as well as in future iterations of COMP 423, the separation between 
 
 ## Pagination
 
+Another major change in convention involves pagination. The new standard is that, **for any API endpoint that we expect to return >25-30 models, should be paginated**. Backend pagination still works the same as it always did. Endpoints for events and event registrations are paginated. In addition, the new APIs for rosters, office hours events, ticket history, etc are all paginated. Pagination is extremely important to prevent an overload of data being sent across HTTP, ensures that load times on the site remain fast, and are now preferred in-general on most large API routes.
+
+## Frontend Pagination Abstraction
+
+To make frontend pagination easier to work with on the frontend, I created the new `Paginator<T>` abstraction, introduced in #456. This is a refactor using Angular v17. We can combine the signals functionality with the abstracted paginator to make our code much more readable and performant. Since this new abstraction is relatively more in-depth and harder to explain with text, I recorded a video that explains this better. View here:
+
+
 ## New SQLAlchemy Conventions
 
 ## Using `JoinedLoad` for Querying with Joins
