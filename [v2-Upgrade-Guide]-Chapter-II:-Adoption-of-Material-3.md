@@ -2,6 +2,8 @@
 
 # Introduction to Material 3
 
+> By: Ajay Gandecha
+
 One of the largest visible changes to the CSXL website is its design. Previously, we have used the Material 2 design framework. Material is Google's official design system. Google uses Material throughout the Android OS and all of Google's services and products, creating a cohesive design across all platforms. Google has done a significant amount of UX (user experience) research to design the styling, colors, and typography of Material for the best user experience.
 
 In 2021, Google launched Material 3, which is Google's latest iteration of Material. Material 3 is the current design language used in Android 14, Android's latest release version. Until now, Angular Material has used the Material 2 design language. In Angular's latest update, Angular Material has finally adopted Google's Material 3!
@@ -208,6 +210,6 @@ Notice that `mat.get-theme-typography()` and `mat.get-theme-color()` are the two
 To keep things organized, I created mixins by component type to separate applied styles. All of these mixins are also fully documented with a description and descriptions on the inputs / parameters (must usually just the material 3 theme).
 
 
-# Material 3 Conventions and Design Choices
+## Custom Widgets (`<mat-pane>` and `<search-bar>`)
 
-## The `Pane` Widget
+
