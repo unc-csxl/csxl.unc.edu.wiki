@@ -14,5 +14,5 @@ The goal of this document and accompanying resources is to walk through all of t
 ## Table of Contents
 1. [Chapter I: Upgrade to Angular v18](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18)
 2. [Chapter II: Adoption of Material 3](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-II:-Adoption-of-Material-3)
-3. [Chapter III: New Features](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-III:-New-Site%E2%80%90Wide-Conventions)
+3. [Chapter III: New Site-Wide Conventions](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-III:-New-Site%E2%80%90Wide-Conventions)
 4. [Chapter IV: New Features](#ch4)
