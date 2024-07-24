@@ -3,6 +3,7 @@
 * Upgrade from Material 2 to the new Material 3 design system, standard to the most modern Android OS release.
 * Many new features and refactors to existing features, including:
   * "My Courses" feature and Office Hours
+  * CSXL News Feature and Welcome Page
   * Hiring of UTAs
   * *many existing features redesigned!*
 
