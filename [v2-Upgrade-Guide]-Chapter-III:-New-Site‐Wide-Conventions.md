@@ -81,3 +81,7 @@ email: Mapped[str] = mapped_column(
 )
 ```
 
+## Frontend Reactive Objects using Signals and Effects
+
+Remember from Chapter I that `RxObject` is no longer used - we use Signals instead! If you need a refresher, check out the chapter [here](https://github.com/unc-csxl/csxl.unc.edu/wiki/%5Bv2-Upgrade-Guide%5D-Chapter-I:-Upgrade-to-Angular-v18#introduction-to-reactive-objects-using-angular-signals-).
+
