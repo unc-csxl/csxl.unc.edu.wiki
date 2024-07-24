@@ -46,10 +46,38 @@ Another major change in convention involves pagination. The new standard is that
 
 To make frontend pagination easier to work with on the frontend, I created the new `Paginator<T>` abstraction, introduced in #456. This is a refactor using Angular v17. We can combine the signals functionality with the abstracted paginator to make our code much more readable and performant. Since this new abstraction is relatively more in-depth and harder to explain with text, I recorded a video that explains this better. View here:
 
+**[Frontend Abstraction Pagination Walkthrough](https://www.youtube.com/watch?v=jqlYoLbraYg)**
 
-## New SQLAlchemy Conventions
+## Using Joined Loads for Querying with Joins in SQLAlchemy
 
-## Using `JoinedLoad` for Querying with Joins
+Another optimization we have begun to employ in the backend is the use of the `joinedload` in SQLAlchemy. When querying entities, all relationship fields are lazily loaded. For example, if we load an `EventEntity` object, the `organization` field, which is of type `OrganizationEntity`, is not loaded until it is accessed. Accessing this data after the fact utilizes foreign keys and requires a lookup in the table. At a large scale, this can cause performance issues.
+
+To speed this up, we can use the `joinedload` option for certain fields, which would cause the fields to load *eagerly* (at the time the query is run). This means that we do all of the loading up-front, saving time and increasing efficiency.
+
+In our events and organizations example, we can use `joinedload` like so:
+
+```py
+events_query = (
+  select(EventEntity)
+    .where(EventEntity.date >= datetime.now())
+    .options(
+      joinedload(EventEntity.organization)
+    )
+)
+event_entities = self._session.scalars(events_query).all() 
+```
+
+In this example, all objects in the `event_entities` list will have their `organization` field eagerly loaded.
 
 ## Indexing for Faster Queries
+
+Another database optimization is to place indexes on certain columns in our table so that queries are faster. Recall from COMP 210 and COMP 550 the time complexity benefits of accessing data from an indexed hash map or set compared to a standard list. The idea is the same here - if objects are commonly retrieved based on some column value, placing an index on that column would make indexing more optimal.
+
+Since indexing takes up time and space, this is not necessary for all fields - only the fields most commonly queried. For example, this is the `email` field of the `UserEntity`, which is indexed:
+
+```py
+email: Mapped[str] = mapped_column(
+  String(32), unique=True, index=True, nullable=False, default=""
+)
+```
 
