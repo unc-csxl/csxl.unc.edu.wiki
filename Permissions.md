@@ -28,17 +28,15 @@
 
 | Action                     | Resource                       | Permission                                   |
 | -------------------------- | ------------------------------ | -------------------------------------------- |
-| `organization.events.create` | `organization/{organization_id}` | Create an event to be added to the database. |
-| `organization.events.delete` | `organization/{organization_id}` | Delete an existing event from the database.  |
-| `organization.events.update` | `organization/{organization_id}` | Update information about an existing event.  |
+| `organization.events.create` | `organization/{organization_id}` | Create an event. |
+| `organization.events.update` | `organization/{organization_id}` | Update an event.  |
+| `organization.events.delete` | `organization/{organization_id}` | Delete an event.  |
 
 ### Hiring
 
 | Action              | Resource                         | Permission                                          |
 | ------------------- | -------------------------------- | --------------------------------------------------- |
-| `organization.create` | `organization`                     | Create an organization to be added to the database. |
-| `organization.delete` | `organization`                     | Delete an existing organization from the database.  |
-| `organization.update` | `organization/{organization_slug}` | Update information about an existing organization.  |
+| `hiring.admin` | `*`                     | Manage hiring assignments and levels. |
 
 ### Organizations
 
