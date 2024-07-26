@@ -67,3 +67,18 @@
 | `role.add_member` | `role/{id}` | Add a member to a role.  |
 | `remove_member` | `role/{id}` | Remove a member from a role. |
 
+### Rooms
+
+| Action              | Resource                         | Permission                                          |
+| ------------------- | -------------------------------- | --------------------------------------------------- |
+| `room.create` | `room/`                     | Create rooms. |
+| `room.update` | `room/{id}`                     | Update rooms. |
+| `room.delete` | `room/{id}` | Delete rooms. |
+
+### Users
+
+| Action              | Resource                         | Permission                                          |
+| ------------------- | -------------------------------- | --------------------------------------------------- |
+| `user.list` | `user/`                     | List the details of all users. |
+| `user.create` | `user/`                     | Create new users. |
+| `user.update` | `user/` | Update details of existing users. |
