@@ -1,3 +1,18 @@
+### Academics
+
+| Action              | Resource                         | Permission                                          |
+| ------------------- | -------------------------------- | --------------------------------------------------- |
+| `academics.course.create` | `course/`                     | Create a course. |
+| `academics.course.update` | `course/{id}`                     | Update a course.  |
+| `academics.course.delete` | `course/{id}` | Delete a course.  |
+| `academics.section.create` | `section/`                     | Create a section. |
+| `academics.section.update` | `section/{id}`                     | Update a section.  |
+| `academics.section.delete` | `section/{id}` | Delete a section.  |
+| `academics.section_member.create` | `section/{id}`                     | Create a section member for a section. |
+| `academics.term.create` | `term/`                     | Create a term. |
+| `academics.term.update` | `term/{id}`                     | Update a term.  |
+| `academics.term.delete` | `term/{id}` | Delete a term.  |
+
 ### Applications
 
 | Action              | Resource                         | Permission                                          |
