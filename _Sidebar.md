@@ -9,3 +9,5 @@
 * [Chapter IV: New Features](https://github.com/unc-csxl/csxl.unc.edu/wiki/_Sidebar/_edit#ch4)
 
 **Other**
+
+* [Permissions](https://github.com/unc-csxl/csxl.unc.edu/wiki/Permissions)
