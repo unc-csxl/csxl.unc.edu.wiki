@@ -12,7 +12,7 @@ The article pages include the banner image, details about the organization and a
 
 In addition, the sidebar for the XL site has been redesigned, displaying icons that represent each section. The user's profile is now accessible on the toolbar at the top right of the screen.
 
-# My Courses Page
+# The My Courses Page
 
 ( MY COURSES IMAGE)
 
@@ -42,8 +42,40 @@ Another major feature is the ability for instructors to select their hiring pref
 
 Instructors are also able to see the details of each application simply by clicking on them, including watch an embedded preview of their TA application video. The correct application details show depending on whether or not the user applied to be a GTA or a UTA. Instructors can also leave notes per application, which is automatically persisted and updated to the TA program manager.
 
-# Hiring Administration
+# The Hiring Administration Page
 
 (HIRING ADMIN PAGE WITH DROPDOWN)
 
 The TA program manager also has a custom, fully featured administration view that integrates the entire TA hiring process into the CSXL site. The program manager is able to see all course sites (associations between instructors and course sections), and can create hiring appointments through the site. The program manager is also able to view the instructor's preferences, which they selected on the previous page. Students added from these preferences are indicated with a checkmark. The manager is also able to configure hiring levels to determine salary, and can view the TA applications of those who applied from within same page.
+
+# The Events Page
+
+( EVENTS PAGE)
+
+The events page has also received a major redesign. The events page now displays a featured event, selected from upcoming CSXL or CS department-led events, to drive engagement. Students can also now register for events directly from this page. Existing event registrations also now appear on the sidebar.
+
+# The Profile Page
+
+( PROFILE PAGE )
+
+The profile page has been redesigned. Students can now supply their personal websites and LinkedIn profiles, as well as add a profile bio. This upgrade also introduces Public Profile pages, which are accessible at the route `/profile/:onyen`. Pressing on the profile chips on any event or article will lead you to this new page, allowing community members to learn more about those involved in the community.
+
+# Other Page Redesigns
+
+## The Organizations Page
+
+( ORG PAGE )
+
+The organizations page has received a refresh, confirming to the new Material 3 UI standards. 
+
+## The Coworking Page
+
+( PROFILE PAGE )
+
+All pages of the coworking page have also received a refresh, confirming to the new Material 3 UI standards.
+
+## The Admin Page
+
+( ADMIN PAGE )
+
+The site admin also now has a landing page that enables them to access details about the XL at a glance, and provides for more organized administration.
