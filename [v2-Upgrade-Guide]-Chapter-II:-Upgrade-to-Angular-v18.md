@@ -2,7 +2,7 @@ This chapter will discuss the changes made to the Angular we use in the CSXL sit
 
 # Introduction to Reactive Objects using Angular Signals <a name="ch1"></a>
 
-One of the most significant changes in the Angular upgrade transforms how we deal with ***"reactive objects"*** in our Angular components and service. Reactive objects allow us to create objects in our *component TS* code such that, when its value changes, the screen automatically updates to reflect its new value.
+One of the most significant changes in the Angular upgrade transforms how we deal with ***"reactive objects"*** in our Angular components and services. Reactive objects allow us to create objects in our *component TS* code such that, when its value changes, the screen automatically updates to reflect its new value.
 
 Consider the following example. On the CSXL site, the site admin is able to *create, edit, and delete* the organizations that appear on the Organizations page. On this admin page, there is a "Delete" button next to every organization. When we press this button, we want to (1) delete the organization via an API call, then (2) update the page to no longer show the deleted organization.
 
@@ -183,7 +183,7 @@ class OrganizationAdminComponent {
     this.http.delete('/api/organizations/' + slug)
       .subscribe((newOrgList) => {
         this.organizations.update((orgs) =>
-            orgs.filter((o) => o.slug != slug)
+            return orgs.filter((o) => o.slug != slug);
         );
       });
   }
