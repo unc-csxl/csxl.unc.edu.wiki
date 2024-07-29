@@ -75,3 +75,9 @@ All pages of the coworking page have also received a refresh, confirming to the 
 <img width="1696" alt="Screenshot 2024-07-29 at 5 18 03 PM" src="https://github.com/user-attachments/assets/ddc97c0e-19da-484c-99dc-139a0ca07f8a">
 
 The site admin also now has a landing page that enables them to access details about the XL at a glance, and provides for more organized administration.
+
+## The About Page
+
+<img width="1696" alt="Screenshot 2024-07-29 at 5 29 08 PM" src="https://github.com/user-attachments/assets/863d3207-5b1b-4434-9c41-0f8fbe7bdc35">
+
+The about page has also been refreshed, now including a banner image for the CSXL.
