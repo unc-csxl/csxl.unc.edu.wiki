@@ -9,3 +9,4 @@
 
 **Other**
 * [Permissions](https://github.com/unc-csxl/csxl.unc.edu/wiki/Permissions)
+* [Using OH as a Student](https://github.com/unc-csxl/csxl.unc.edu/wiki/Using-Office-Hours-as-a-Student)
